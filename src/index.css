@@ -1,0 +1,465 @@
+:root {
+  --color-primary: #34327c;
+  --color-secondary: #d12881;
+  --color-accent: #ec9600;
+  --bg-section: #fdfbe8;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Preloader — overrides legacy style.css (left:50%/top:50% positioning) */
+#preloader {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  z-index: 99999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#preloader .preloader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: static;
+  left: auto;
+  top: auto;
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+
+#preloader .preloader span {
+  display: inline-block;
+  position: static;
+  left: auto;
+  width: 20px;
+  height: 20px;
+  background: var(--color-secondary);
+  border-radius: 50%;
+  animation: pulse 1s infinite;
+  margin: 0;
+  opacity: 1;
+  box-shadow: none;
+}
+
+#preloader .preloader span:nth-child(2) {
+  animation-delay: 0.2s;
+  background: var(--color-accent);
+}
+
+#preloader .preloader span:nth-child(3) {
+  animation-delay: 0.4s;
+  background: var(--color-primary);
+}
+
+#preloader .preloader span:nth-child(4) {
+  animation-delay: 0.6s;
+  background: var(--color-secondary);
+}
+
+#preloader .preloader span:nth-child(5) {
+  animation-delay: 0.8s;
+  background: var(--color-accent);
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.5;
+  }
+}
+
+/* About section layout */
+#about {
+  position: relative;
+  overflow: visible;
+}
+
+.about-carousel-col {
+  overflow: visible;
+  padding-right: 1.5rem;
+}
+
+.about-carousel-frame {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  background-image: url(/images/kidsbg.png);
+  background-size: 100%;
+  background-repeat: no-repeat;
+  background-position: center top;
+  padding: 10px 16px 28px;
+  box-sizing: border-box;
+}
+
+.about-carousel-image-wrap {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  border: 10px solid #34327c;
+  overflow: hidden;
+  margin: 0 auto;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.about-carousel-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+@media (max-width: 1200px) {
+  .about-carousel-frame {
+    background-image: none;
+  }
+}
+
+/* Testimonials slider (About section) */
+.paper_block .testimonials-slider {
+  margin: 0 auto;
+  padding-bottom: 0;
+}
+
+.paper_block .testimonials-slider .slick-list {
+  margin: 0 auto;
+  padding-bottom: 0;
+}
+
+.paper_block .testimonials-slider .slick-slide > div {
+  padding: 0 10px;
+}
+
+.paper_block .testimonial-slide blockquote {
+  margin: 0;
+  padding: 0;
+  border: none;
+  text-align: center;
+}
+
+.paper_block .testimonial-avatar {
+  width: 110px;
+  margin: 0 auto 1rem;
+}
+
+.paper_block .testimonial-avatar img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+}
+
+.paper_block .quote-test {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.paper_block .testimonials-slider .slick-dots {
+  position: relative;
+  bottom: auto;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.paper_block {
+  padding-bottom: 1.25rem;
+}
+
+/* Why Choose Us section */
+#team .why-choose-intro {
+  margin-bottom: 0.5rem;
+}
+
+#team .why-choose-image-frame {
+  max-width: 320px;
+}
+
+#team .why-choose-highlights {
+  margin-top: 2.5rem;
+}
+
+#team .why-choose-card {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  padding: 1.5rem 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+#team .why-choose-card i {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.75rem;
+  color: #34327c;
+}
+
+#team .why-choose-card h5 {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+#team .why-choose-card p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Admin theme preview */
+/* Career apply page */
+.career-apply-page {
+  padding-top: 120px;
+}
+
+.career-form .form-label {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.career-form select.input-field {
+  height: auto;
+  padding: 0.65rem 0.75rem;
+}
+
+/* Program cards: lift on hover without shifting sections below */
+#services .service.float {
+  transition: transform 0.5s ease-out, box-shadow 0.5s ease-out;
+}
+
+#services .service.float:hover {
+  margin-top: 0;
+  transform: translateY(-20px);
+  box-shadow: 6px 6px 0px rgba(103, 102, 102, 0.2);
+}
+
+.career-job-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.career-wizard .card-footer .btn {
+  min-width: 120px;
+}
+
+.tour-booking-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.tour-booking-dialog {
+  background: #fff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.tour-booking-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #eee;
+}
+
+.tour-booking-body {
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.newsletter-feedback {
+  margin-top: 0.75rem;
+}
+
+.newsletter-feedback__success,
+.newsletter-feedback__error {
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.newsletter-feedback__success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #b8dfc4;
+}
+
+.newsletter-feedback__error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f1b5bb;
+}
+
+.theme-preview-swatch footer {
+  margin-bottom: 0;
+}
+
+.hero-swiper-wrapper {
+  width: 100%;
+  overflow: hidden;
+  margin-top: 75px;
+}
+
+.hero-swiper {
+  width: 100%;
+  height: 600px;
+}
+
+.hero-slide {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+}
+
+.hero-slide-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-slide-foreground {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-slide-content {
+  position: absolute;
+  top: 200px;
+  left: 4%;
+  width: 90%;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.hero-deco {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  max-width: 140px;
+  will-change: transform;
+}
+
+.hero-deco-left {
+  max-width: 160px;
+}
+
+.hero-deco-right {
+  max-width: 120px;
+}
+
+/* Hero text box — LayerSlider-style flip-in on active slide */
+@keyframes heroTextIn {
+  from {
+    opacity: 0;
+    transform: perspective(800px) rotateX(-75deg);
+    transform-origin: 50% top 0;
+  }
+  to {
+    opacity: 1;
+    transform: perspective(800px) rotateX(0deg);
+    transform-origin: 50% top 0;
+  }
+}
+
+@keyframes heroDecoIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroDecoFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes heroDecoFloatAlt {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(4deg);
+  }
+}
+
+.hero-swiper .swiper-slide-active .hero-header-text {
+  animation: heroTextIn 1.4s cubic-bezier(0.19, 1, 0.22, 1) 0.35s both;
+}
+
+.hero-swiper .swiper-slide-active .hero-deco-left {
+  animation:
+    heroDecoIn 1s cubic-bezier(0.19, 1, 0.22, 1) 0.5s both,
+    heroDecoFloat 4.5s ease-in-out 1.5s infinite;
+}
+
+.hero-swiper .swiper-slide-active .hero-deco-right {
+  animation:
+    heroDecoIn 1s cubic-bezier(0.19, 1, 0.22, 1) 0.9s both,
+    heroDecoFloatAlt 5s ease-in-out 1.9s infinite;
+}
+
+@media (max-width: 991px) {
+  .hero-deco-left,
+  .hero-deco-right {
+    display: none;
+  }
+}
+
+.hero-swiper .swiper-pagination-bullet {
+  background: #fff;
+  opacity: 0.6;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+  background: var(--color-secondary);
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .hero-swiper,
+  .hero-slide {
+    height: 450px;
+  }
+
+  .hero-slide-content {
+    top: 120px;
+  }
+}
