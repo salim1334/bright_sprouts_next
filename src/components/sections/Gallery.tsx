@@ -28,14 +28,21 @@ const Gallery: React.FC<GalleryProps> = ({ content }) => {
       ? content.items
       : content.items.filter((img) => img.category === activeFilter);
 
+  useEffect(() => {
+    if (!lightbox.isOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [lightbox.isOpen]);
+
   const openLightbox = (image: GalleryItem, index: number) => {
     setLightbox({ isOpen: true, currentImage: image, currentIndex: index });
-    document.body.style.overflow = 'hidden';
   };
 
   const closeLightbox = () => {
     setLightbox({ isOpen: false, currentImage: null, currentIndex: 0 });
-    document.body.style.overflow = 'auto';
   };
 
   const nextImage = useCallback(() => {

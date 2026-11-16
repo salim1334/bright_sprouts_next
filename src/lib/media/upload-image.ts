@@ -2,18 +2,17 @@ import { randomUUID } from 'crypto';
 import { existsSync, readdirSync } from 'fs';
 import { join } from 'path';
 import { getStorage } from 'firebase-admin/storage';
+import { getAdminStorageBucket as resolveAdminStorageBucket } from '@/lib/env/admin-sdk';
 import { getAdminApp, getAdminFirestore } from '@/lib/firebase/admin';
 import { MEDIA_COLLECTION } from '@/lib/media/constants';
 import type { MediaLibraryItem } from '@/types/media-library';
 
 export function getStorageBucketName(): string {
-  const bucket =
-    process.env.FIREBASE_STORAGE_BUCKET ||
-    process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET;
+  const bucket = resolveAdminStorageBucket();
 
   if (!bucket) {
     throw new Error(
-      'Storage bucket not configured. Set FIREBASE_STORAGE_BUCKET or NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET in .env.local'
+      'Storage bucket not configured. Set ADMIN_SDK_STORAGE_BUCKET or NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET in .env.local'
     );
   }
 

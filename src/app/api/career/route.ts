@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { enforceRateLimit } from '@/lib/rate-limit';
 import { createCareerApplication, listCareerApplications } from '@/lib/career/applications';
 import { isCareerPositionId } from '@/lib/career/positions';
 import { getSiteContent } from '@/lib/content/get-content';
@@ -26,6 +27,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const limited = enforceRateLimit(request, 'career', 3, 60 * 60 * 1000);
+  if (limited) return limited;
+
   try {
     if (!isFirebaseAdminConfigured()) {
       return NextResponse.json(

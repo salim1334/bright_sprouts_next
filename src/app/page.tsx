@@ -4,6 +4,9 @@ import { getSiteUrl } from '@/lib/seo/site-url';
 import HomePageClient from './HomePageClient';
 import type { Metadata } from 'next';
 
+/** Refresh CMS content from Firestore without redeploying. */
+export const revalidate = 60;
+
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getSiteContent();
   const siteUrl = getSiteUrl(content.seo.siteUrl);

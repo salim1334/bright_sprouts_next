@@ -118,13 +118,13 @@ const Footer = ({ content }: FooterProps) => {
 
       if (!response.ok) {
         setErrorMessage(
-          result.error || 'Something went wrong. Please try again.',
+          result.error || 'Something went wrong. Please try again.'
         );
         return;
       }
 
       setSuccessMessage(
-        result.message || 'Thank you for subscribing to our newsletter!',
+        result.message || 'Thank you for subscribing to our newsletter!'
       );
       setEmail('');
     } catch (error) {
@@ -148,6 +148,33 @@ const Footer = ({ content }: FooterProps) => {
   const handleSocialClick = (platform: string) => {
     // Add your analytics or social sharing logic here
     console.log(`Social media clicked: ${platform}`);
+  };
+
+  const isCurrentlyOpen = (hours) => {
+    const match = hours.match(
+      /(\d+)\s*(a\.m\.|p\.m\.)\s*to\s*(\d+)\s*(a\.m\.|p\.m\.)/i
+    );
+
+    if (!match) return false;
+
+    const [, startHour, startPeriod, endHour, endPeriod] = match;
+
+    const convertTo24Hour = (hour, period) => {
+      let h = parseInt(hour);
+
+      if (period.toLowerCase().includes('p') && h !== 12) h += 12;
+      if (period.toLowerCase().includes('a') && h === 12) h = 0;
+
+      return h;
+    };
+
+    const opening = convertTo24Hour(startHour, startPeriod);
+    const closing = convertTo24Hour(endHour, endPeriod);
+
+    const now = new Date();
+    const currentTime = now.getHours() + now.getMinutes() / 60;
+
+    return currentTime >= opening && currentTime < closing;
   };
 
   return (
@@ -335,9 +362,13 @@ const Footer = ({ content }: FooterProps) => {
                     <td>{content.weekdayHours}</td>
                   </tr>
                   <tr className="text-light">
-                    <td>{content.weekendLabel}</td>
+                    <td>Now</td>
                     <td>
-                      <span className="badge bg-danger m-0">Closed</span>
+                      {isCurrentlyOpen(content.weekdayHours) ? (
+                        <span className="badge bg-success m-0">Open</span>
+                      ) : (
+                        <span className="badge bg-danger m-0">Closed</span>
+                      )}
                     </td>
                   </tr>
                 </tbody>

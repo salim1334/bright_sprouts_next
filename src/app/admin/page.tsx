@@ -94,7 +94,11 @@ export default function AdminPage() {
 
   const withTheme = (children: ReactNode) => (
     <>
-      <SiteThemeStyles theme={content.theme} />
+      <SiteThemeStyles
+        key={content.theme}
+        theme={content.theme}
+        previewTheme={content.theme}
+      />
       {children}
     </>
   );

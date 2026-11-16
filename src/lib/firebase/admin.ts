@@ -1,36 +1,53 @@
 import { cert, getApps, initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
+import {
+  getAdminSdkClientEmail,
+  getAdminSdkPrivateKey,
+  getAdminSdkProjectId,
+  getAdminStorageBucket,
+  isAdminSdkConfigured,
+} from '@/lib/env/admin-sdk';
 
 const CONTENT_DOC_PATH = 'siteContent/main';
 
-function getStorageBucketName(): string | undefined {
-  return (
-    process.env.FIREBASE_STORAGE_BUCKET ||
-    process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
-  );
-}
+let cachedApp: ReturnType<typeof initializeApp> | null = null;
 
 export function isFirebaseAdminConfigured(): boolean {
-  return Boolean(
-    process.env.FIREBASE_PROJECT_ID &&
-      process.env.FIREBASE_CLIENT_EMAIL &&
-      process.env.FIREBASE_PRIVATE_KEY
-  );
+  return isAdminSdkConfigured();
 }
 
 export function getAdminApp() {
-  if (getApps().length) return getApps()[0];
+  if (cachedApp) return cachedApp;
 
-  const storageBucket = getStorageBucketName();
+  const existing = getApps();
+  if (existing.length) {
+    cachedApp = existing[0]!;
+    return cachedApp;
+  }
 
-  return initializeApp({
+  const projectId = getAdminSdkProjectId();
+  const clientEmail = getAdminSdkClientEmail();
+  const privateKey = getAdminSdkPrivateKey();
+  const storageBucket = getAdminStorageBucket();
+
+  if (!projectId || !clientEmail || !privateKey) {
+    throw new Error('Firebase Admin SDK credentials are incomplete.');
+  }
+
+  if (!privateKey.includes('BEGIN PRIVATE KEY')) {
+    throw new Error('Firebase Admin private key is malformed.');
+  }
+
+  cachedApp = initializeApp({
     credential: cert({
-      projectId: process.env.FIREBASE_PROJECT_ID,
-      clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-      privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
+      projectId,
+      clientEmail,
+      privateKey,
     }),
     ...(storageBucket ? { storageBucket } : {}),
   });
+
+  return cachedApp;
 }
 
 export function getAdminFirestore() {

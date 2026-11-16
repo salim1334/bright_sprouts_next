@@ -3,12 +3,19 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": "20"
+  },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/next-shim.cjs build",
+    "postbuild": "node scripts/verify-server-build.mjs",
+    "postinstall": "node scripts/install-next-shim.mjs",
     "start": "next start",
     "lint": "eslint .",
-    "seed": "node scripts/seed-content.mjs"
+    "seed": "node scripts/seed-content.mjs",
+    "prepare:firebase-env": "node scripts/prepare-firebase-env.mjs",
+    "deploy": "node scripts/prepare-firebase-env.mjs && npm run build && node scripts/firebase-deploy.mjs"
   },
   "dependencies": {
     "@fullcalendar/core": "^6.1.20",
@@ -29,7 +36,6 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-hook-form": "^7.71.2",
-    "react-image-lightbox": "^5.1.4",
     "react-router-dom": "^7.13.1",
     "react-slick": "^0.31.0",
     "slick-carousel": "^1.8.1",
@@ -43,6 +49,7 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
     "autoprefixer": "^10.4.27",
+    "cross-env": "^7.0.3",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",

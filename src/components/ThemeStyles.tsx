@@ -25,9 +25,7 @@ export default function ThemeStyles({ theme = DEFAULT_SITE_THEME }: ThemeStylesP
       document.head.appendChild(link);
     }
 
-    if (link.href !== new URL(href, window.location.origin).href) {
-      link.href = href;
-    }
+    link.setAttribute('href', href);
   }, [theme]);
 
   return null;

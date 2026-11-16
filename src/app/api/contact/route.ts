@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { enforceRateLimit } from '@/lib/rate-limit';
 import { createContactMessage, listContactMessages } from '@/lib/contact/messages';
 import { getSiteContent } from '@/lib/content/get-content';
 import { sendSiteEmail } from '@/lib/email/send-mail';
@@ -25,6 +26,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const limited = enforceRateLimit(request, 'contact', 5, 60 * 60 * 1000);
+  if (limited) return limited;
+
   try {
     if (!isFirebaseAdminConfigured()) {
       return NextResponse.json(

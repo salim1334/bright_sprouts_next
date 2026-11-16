@@ -3,6 +3,8 @@ import { getSiteContent } from '@/lib/content/get-content';
 import { getSiteUrl } from '@/lib/seo/site-url';
 import CareerApplyPage from '@/components/career/CareerApplyPage';
 
+export const revalidate = 60;
+
 export async function generateMetadata(): Promise<Metadata> {
   const content = await getSiteContent();
   const siteUrl = getSiteUrl(content.seo.siteUrl);

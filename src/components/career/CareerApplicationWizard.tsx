@@ -28,11 +28,20 @@ interface CareerApplicationWizardProps {
 }
 
 async function uploadCareerFile(file: File): Promise<string> {
+  const tokenResponse = await fetch('/api/career/upload-token', { method: 'POST' });
+  const tokenResult = await tokenResponse.json();
+  if (!tokenResponse.ok) {
+    throw new Error(tokenResult.error || 'Unable to start file upload.');
+  }
+
   const body = new FormData();
   body.append('file', file);
 
   const response = await fetch('/api/career/upload', {
     method: 'POST',
+    headers: {
+      'X-Career-Upload-Token': tokenResult.token as string,
+    },
     body,
   });
 

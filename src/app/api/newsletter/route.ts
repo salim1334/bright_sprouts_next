@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { enforceRateLimit } from '@/lib/rate-limit';
 import {
   listNewsletterSubscribers,
   subscribeToNewsletter,
@@ -26,6 +27,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const limited = enforceRateLimit(request, 'newsletter', 5, 60 * 60 * 1000);
+  if (limited) return limited;
+
   try {
     if (!isFirebaseAdminConfigured()) {
       return NextResponse.json(

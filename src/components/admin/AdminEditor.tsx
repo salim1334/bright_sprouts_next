@@ -117,8 +117,9 @@ export default function AdminEditor({
               <>
                 <h3>Color Theme</h3>
                 <p className="text-muted small mb-3">
-                  Pick a theme to preview it live below and across the admin panel. Save to
-                  publish for all visitors.
+                  Pick a theme to preview it live below and across the admin panel. Click Save
+                  Content to publish for all visitors — no redeploy needed. If the live site still
+                  shows the old colors, hard-refresh the page (Ctrl+F5).
                 </p>
                 <label className="form-label">Active theme</label>
                 <select
@@ -136,7 +137,10 @@ export default function AdminEditor({
                 </select>
 
                 <h5 className="mb-3">Live preview</h5>
-                <div className="theme-preview-swatch border rounded p-4 mb-4">
+                <div
+                  key={content.theme}
+                  className="theme-preview-swatch border rounded p-4 mb-4"
+                >
                   <div className="color-section rounded p-4 mb-3">
                     <h3 className="text-center mb-3">Section heading</h3>
                     <p className="text-center mb-3">Sample body text with theme colors.</p>

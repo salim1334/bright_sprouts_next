@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
-import { DEFAULT_SITE_THEME, getThemeStylesheetHref } from '@/lib/content/themes';
+import { getThemeStylesheetHref } from '@/lib/content/themes';
 import { DEFAULT_SITE_CONTENT } from '@/lib/content/default-content';
+import { getSiteContent } from '@/lib/content/get-content';
 import { getSiteUrl } from '@/lib/seo/site-url';
 import './globals.css';
+
+/** Keep theme/CSS in sync with Firestore (invalidated when admin saves content). */
+export const revalidate = 60;
 
 const siteUrl = getSiteUrl();
 
@@ -52,11 +56,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { theme } = await getSiteContent();
+
   return (
     <html lang="en">
       <head>
@@ -78,7 +84,7 @@ export default function RootLayout({
         <link
           id="site-theme-stylesheet"
           rel="stylesheet"
-          href={getThemeStylesheetHref(DEFAULT_SITE_THEME)}
+          href={getThemeStylesheetHref(theme)}
         />
       </head>
       <body
